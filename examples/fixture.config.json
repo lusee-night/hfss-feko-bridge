@@ -1,0 +1,23 @@
+{
+  "project": "../scratch/bridge-fixture-clean.aedt",
+  "design": "BridgeFixture",
+  "aedt_version": "2023.2",
+  "surface_metal_materials": ["copper"],
+  "reviewed_thermal_surfaces": {
+    "Steel-oxidised-surface": "The fixture's default thermal radiation material does not specify its HFSS EM boundary."
+  },
+  "reference_overrides": {"arm_angle": "15deg", "travel": "2mm"},
+  "motions": {
+    "Arm": [
+      {"kind": "rotate", "frame": "world", "order": 1, "confidence": "operator_verified",
+       "pivot": [3, -2, 0], "axis": [0, 0, 1], "angle_deg": "arm_total"},
+      {"kind": "translate", "frame": "world", "order": 2, "confidence": "operator_verified",
+       "delta": ["travel", 0, 0]}
+    ]
+  },
+  "validation_poses": [
+    {"name": "reference", "overrides": {"arm_angle": "15deg", "travel": "2mm"}},
+    {"name": "quarter_turn", "overrides": {"arm_angle": "90deg", "travel": "-1mm"}},
+    {"name": "independent", "overrides": {"arm_angle": "-30deg", "travel": "5mm"}}
+  ]
+}

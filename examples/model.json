@@ -1,0 +1,734 @@
+{
+  "features": {
+    "boundaries": [],
+    "coordinate_systems": [
+      "FixturePivot"
+    ],
+    "excitations": [],
+    "mesh_operations": [],
+    "native_components": [],
+    "parametric_setups": [],
+    "solution_setups": []
+  },
+  "feko_variables": [
+    {
+      "dependencies": [],
+      "dimension": "angle",
+      "expression": "0.0",
+      "frozen": false,
+      "label": "var_angle_trim_abf71b7c223481ec",
+      "source_name": "$angle_trim",
+      "value": 0.0
+    },
+    {
+      "dependencies": [],
+      "dimension": "angle",
+      "expression": "15.0",
+      "frozen": false,
+      "label": "var_arm_angle_e1809e43ad5fe662",
+      "source_name": "arm_angle",
+      "value": 15.0
+    },
+    {
+      "dependencies": [
+        "arm_angle",
+        "$angle_trim"
+      ],
+      "dimension": "angle",
+      "expression": "(var_arm_angle_e1809e43ad5fe662+var_angle_trim_abf71b7c223481ec)",
+      "frozen": false,
+      "label": "var_arm_total_f48991a1c119906d",
+      "source_name": "arm_total",
+      "value": 15.0
+    },
+    {
+      "dependencies": [],
+      "dimension": "length",
+      "expression": "0.002",
+      "frozen": false,
+      "label": "var_travel_0209442e115ad7bc",
+      "source_name": "travel",
+      "value": 0.002
+    }
+  ],
+  "materials": {
+    "bridge_dielectric": {
+      "conductivity_S_m": 0.0,
+      "epsilon_r": 4.2,
+      "kind": "isotropic_dielectric",
+      "loss_tangent": 0.002,
+      "raw": {
+        "conductivity_S_m": "0",
+        "coordinate_model": "Cartesian",
+        "epsilon_r": "4.2",
+        "loss_tangent": "0.002",
+        "magnetic_loss": "0",
+        "modifiers": null,
+        "mu_r": "1",
+        "source_properties": {
+          "AttachedData": {
+            "MatAppearanceData": {
+              "Blue": 30,
+              "Green": 105,
+              "Red": 210,
+              "Transparency": 0.0,
+              "property_data": "appearance_data"
+            }
+          },
+          "BulkOrSurfaceType": 1,
+          "CoordinateSystemType": "Cartesian",
+          "PhysicsTypes": {
+            "set": [
+              "Electromagnetic",
+              "Thermal",
+              "Structural"
+            ]
+          },
+          "conductivity": "0",
+          "dielectric_loss_tangent": "0.002",
+          "diffusivity": "0.8",
+          "magnetic_loss_tangent": "0",
+          "mass_density": "0",
+          "molecular_mass": "0",
+          "permeability": "1",
+          "permittivity": "4.2",
+          "poissons_ratio": "0",
+          "specific_heat": "0",
+          "thermal_conductivity": "0.01",
+          "thermal_expansion_coefficient": "0",
+          "viscosity": "0",
+          "youngs_modulus": "0"
+        },
+        "units": {
+          "conductivity_S_m": "S/m"
+        }
+      }
+    },
+    "copper": {
+      "conductivity_S_m": 58000000.0,
+      "kind": "surface_metal",
+      "magnetic_loss": 0.0,
+      "mu_r": 0.999991,
+      "raw": {
+        "conductivity_S_m": "58000000",
+        "coordinate_model": "Cartesian",
+        "epsilon_r": 1.0,
+        "loss_tangent": 0,
+        "magnetic_loss": 0,
+        "modifiers": null,
+        "mu_r": "0.999991",
+        "source_properties": {
+          "AttachedData": {
+            "MatAppearanceData": {
+              "Blue": 102,
+              "Green": 140,
+              "Red": 242,
+              "property_data": "appearance_data"
+            }
+          },
+          "BulkOrSurfaceType": 1,
+          "CoordinateSystemType": "Cartesian",
+          "PhysicsTypes": {
+            "set": [
+              "Electromagnetic",
+              "Thermal",
+              "Structural"
+            ]
+          },
+          "conductivity": "58000000",
+          "mass_density": "8933",
+          "permeability": "0.999991",
+          "poissons_ratio": "0.38",
+          "specific_heat": "385",
+          "thermal_conductivity": "400",
+          "thermal_expansion_coefficient": "1.77e-05",
+          "youngs_modulus": "120000000000"
+        },
+        "units": {
+          "conductivity_S_m": "S/m"
+        }
+      }
+    },
+    "pec": {
+      "kind": "pec"
+    }
+  },
+  "objects": [
+    {
+      "expected_parts": 1,
+      "export_units": "embedded CAD units",
+      "feko_motion": [
+        {
+          "delta": [
+            "-2.0",
+            "0",
+            "0"
+          ],
+          "kind": "translate"
+        },
+        {
+          "angle_deg": "-15.0",
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "rotate",
+          "pivot": [
+            3,
+            -2,
+            0
+          ]
+        },
+        {
+          "angle_deg": "(var_arm_total_f48991a1c119906d/1.0)",
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "rotate",
+          "pivot": [
+            3,
+            -2,
+            0
+          ]
+        },
+        {
+          "delta": [
+            "(var_travel_0209442e115ad7bc/0.001)",
+            "0",
+            "0"
+          ],
+          "kind": "translate"
+        }
+      ],
+      "geometry_file": "geometry/cad_arm_d5cb968264a5023e.x_t",
+      "geometry_format": "Parasolid",
+      "history": {
+        "Arm": {
+          "Children": {
+            "Move:1": {
+              "Children": {},
+              "Props": {
+                "Command": "Move",
+                "Coordinate System": "Global",
+                "Coordinate System/Choices": [
+                  "Global",
+                  "FixturePivot"
+                ],
+                "Move Vector": [
+                  "X:=",
+                  "travel",
+                  "Y:=",
+                  "0mm",
+                  "Z:=",
+                  "0mm"
+                ],
+                "Move Vector/X": "travel",
+                "Move Vector/Y": "0mm",
+                "Move Vector/Z": "0mm",
+                "Suppress Command": false
+              }
+            },
+            "Rotate:1": {
+              "Children": {},
+              "Props": {
+                "Angle": "arm_total",
+                "Axis": "Z",
+                "Axis/Choices": [
+                  "X",
+                  "Y",
+                  "Z"
+                ],
+                "Command": "Rotate",
+                "Coordinate System": "FixturePivot",
+                "Coordinate System/Choices": [
+                  "Global",
+                  "FixturePivot"
+                ],
+                "Suppress Command": false
+              }
+            }
+          },
+          "Props": {
+            "Command": "CreateBox",
+            "Coordinate System": "Global",
+            "Coordinate System/Choices": [
+              "Global",
+              "FixturePivot"
+            ],
+            "Position": [
+              "X:=",
+              "8mm",
+              "Y:=",
+              "1mm",
+              "Z:=",
+              "0mm"
+            ],
+            "Position/X": "8mm",
+            "Position/Y": "1mm",
+            "Position/Z": "0mm",
+            "XSize": "7mm",
+            "YSize": "3mm",
+            "ZSize": "2mm"
+          }
+        }
+      },
+      "history_variables": [
+        "arm_total",
+        "travel"
+      ],
+      "label": "cad_arm_d5cb968264a5023e",
+      "material": "pec",
+      "motion": [
+        {
+          "angle_deg": "arm_total",
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "confidence": "operator_verified",
+          "frame": "world",
+          "kind": "rotate",
+          "order": 1,
+          "pivot": [
+            3,
+            -2,
+            0
+          ]
+        },
+        {
+          "confidence": "operator_verified",
+          "delta": [
+            "travel",
+            0,
+            0
+          ],
+          "frame": "world",
+          "kind": "translate",
+          "order": 2
+        }
+      ],
+      "reference_bbox": [
+        8.27671486083022,
+        2.19187270437981,
+        0.0,
+        15.8146527801613,
+        6.90138349896466,
+        2.0
+      ],
+      "representation": "solid",
+      "source_face_count": 6,
+      "source_group": "Model",
+      "source_id": 62,
+      "source_material": "pec",
+      "source_name": "Arm",
+      "source_surface_material": "steel-oxidised-surface",
+      "status": "exported",
+      "thermal_surface_review": "The fixture's default thermal radiation material does not specify its HFSS EM boundary."
+    },
+    {
+      "expected_parts": 1,
+      "export_units": "embedded CAD units",
+      "geometry_file": "geometry/cad_conductor_14116bf4372e81a3.x_t",
+      "geometry_format": "Parasolid",
+      "history": {
+        "Conductor": {
+          "Children": {},
+          "Props": {
+            "Command": "CreateBox",
+            "Coordinate System": "Global",
+            "Coordinate System/Choices": [
+              "Global",
+              "FixturePivot"
+            ],
+            "Position": [
+              "X:=",
+              "-25mm",
+              "Y:=",
+              "-2mm",
+              "Z:=",
+              "0mm"
+            ],
+            "Position/X": "-25mm",
+            "Position/Y": "-2mm",
+            "Position/Z": "0mm",
+            "XSize": "5mm",
+            "YSize": "4mm",
+            "ZSize": "2mm"
+          }
+        }
+      },
+      "history_variables": [],
+      "label": "cad_conductor_14116bf4372e81a3",
+      "material": "copper",
+      "motion": [],
+      "reference_bbox": [
+        -25.0,
+        -2.0,
+        0.0,
+        -20.0,
+        2.0,
+        2.0
+      ],
+      "representation": "solid",
+      "source_face_count": 6,
+      "source_group": "Model",
+      "source_id": 6,
+      "source_material": "copper",
+      "source_name": "Conductor",
+      "source_surface_material": "steel-oxidised-surface",
+      "status": "exported",
+      "thermal_surface_review": "The fixture's default thermal radiation material does not specify its HFSS EM boundary."
+    },
+    {
+      "expected_parts": 1,
+      "export_units": "embedded CAD units",
+      "geometry_file": "geometry/cad_dielectric_ded59a2865b5751c.x_t",
+      "geometry_format": "Parasolid",
+      "history": {
+        "Dielectric": {
+          "Children": {},
+          "Props": {
+            "Command": "CreateBox",
+            "Coordinate System": "Global",
+            "Coordinate System/Choices": [
+              "Global",
+              "FixturePivot"
+            ],
+            "Position": [
+              "X:=",
+              "-15mm",
+              "Y:=",
+              "-2mm",
+              "Z:=",
+              "0mm"
+            ],
+            "Position/X": "-15mm",
+            "Position/Y": "-2mm",
+            "Position/Z": "0mm",
+            "XSize": "3mm",
+            "YSize": "4mm",
+            "ZSize": "5mm"
+          }
+        }
+      },
+      "history_variables": [],
+      "label": "cad_dielectric_ded59a2865b5751c",
+      "material": "bridge_dielectric",
+      "motion": [],
+      "reference_bbox": [
+        -15.0,
+        -2.0,
+        0.0,
+        -12.0,
+        2.0,
+        5.0
+      ],
+      "representation": "solid",
+      "source_face_count": 6,
+      "source_group": "Model",
+      "source_id": 34,
+      "source_material": "bridge_dielectric",
+      "source_name": "Dielectric",
+      "source_surface_material": "steel-oxidised-surface",
+      "status": "exported",
+      "thermal_surface_review": "The fixture's default thermal radiation material does not specify its HFSS EM boundary."
+    }
+  ],
+  "reference_state": {
+    "$angle_trim": {
+      "evaluated": 0.0,
+      "expression": "0deg",
+      "scope": "project",
+      "unit": "deg"
+    },
+    "arm_angle": {
+      "evaluated": 15.0,
+      "expression": "15deg",
+      "scope": "design",
+      "unit": "deg"
+    },
+    "arm_total": {
+      "evaluated": 15.0,
+      "expression": "arm_angle+$angle_trim",
+      "scope": "design",
+      "unit": "deg"
+    },
+    "travel": {
+      "evaluated": 2.0,
+      "expression": "2mm",
+      "scope": "design",
+      "unit": "mm"
+    }
+  },
+  "schema_version": "1.0",
+  "source": {
+    "aedt_version": "2023.2",
+    "application": "HFSS",
+    "design": "BridgeFixture",
+    "metres_per_unit": 0.001,
+    "model_units": "mm",
+    "project": "bridge-fixture-clean.aedt",
+    "sha256": "2fcb2ae713729dcf30d5a174d77d940722b0ef801b0ba6a6733a7486080a9338",
+    "solution_type": "Modal"
+  },
+  "validation_poses": [
+    {
+      "hfss_bounds": {
+        "Arm": [
+          8.27671486083022,
+          2.19187270437981,
+          0.0,
+          15.8146527801613,
+          6.90138349896466,
+          2.0
+        ],
+        "Conductor": [
+          -25.0,
+          -2.0,
+          0.0,
+          -20.0,
+          2.0,
+          2.0
+        ],
+        "Dielectric": [
+          -15.0,
+          -2.0,
+          0.0,
+          -12.0,
+          2.0,
+          5.0
+        ]
+      },
+      "hfss_face_centres": {
+        "Arm": [
+          [
+            8.664943428484,
+            3.64076144381341,
+            1.0
+          ],
+          [
+            11.657455252842,
+            5.99551684110584,
+            1.0
+          ],
+          [
+            12.0456838204957,
+            4.54662810167223,
+            2.0
+          ],
+          [
+            12.0456838204957,
+            4.54662810167224,
+            0.0
+          ],
+          [
+            12.4339123881495,
+            3.09773936223863,
+            1.0
+          ],
+          [
+            15.4264242125075,
+            5.45249475953106,
+            1.0
+          ]
+        ]
+      },
+      "name": "reference",
+      "variable_values": {
+        "var_arm_angle_e1809e43ad5fe662": 15.0,
+        "var_travel_0209442e115ad7bc": 0.002
+      }
+    },
+    {
+      "hfss_bounds": {
+        "Arm": [
+          -4.0,
+          3.0,
+          0.0,
+          -0.999999999999999,
+          10.0,
+          2.0
+        ],
+        "Conductor": [
+          -25.0,
+          -2.0,
+          0.0,
+          -20.0,
+          2.0,
+          2.0
+        ],
+        "Dielectric": [
+          -15.0,
+          -2.0,
+          0.0,
+          -12.0,
+          2.0,
+          5.0
+        ]
+      },
+      "hfss_face_centres": {
+        "Arm": [
+          [
+            -4.0,
+            6.5,
+            1.0
+          ],
+          [
+            -2.5,
+            3.0,
+            1.0
+          ],
+          [
+            -2.5,
+            6.5,
+            0.0
+          ],
+          [
+            -2.5,
+            6.5,
+            2.0
+          ],
+          [
+            -2.5,
+            10.0,
+            1.0
+          ],
+          [
+            -0.999999999999999,
+            6.5,
+            1.0
+          ]
+        ]
+      },
+      "name": "quarter_turn",
+      "variable_values": {
+        "var_arm_angle_e1809e43ad5fe662": 90.0,
+        "var_travel_0209442e115ad7bc": -0.001
+      }
+    },
+    {
+      "hfss_bounds": {
+        "Arm": [
+          13.8301270189222,
+          -5.40192378864668,
+          0.0,
+          21.3923048454133,
+          0.696152422706632,
+          2.0
+        ],
+        "Conductor": [
+          -25.0,
+          -2.0,
+          0.0,
+          -20.0,
+          2.0,
+          2.0
+        ],
+        "Dielectric": [
+          -15.0,
+          -2.0,
+          0.0,
+          -12.0,
+          2.0,
+          5.0
+        ]
+      },
+      "hfss_face_centres": {
+        "Arm": [
+          [
+            14.5801270189222,
+            -0.602885682970025,
+            1.0
+          ],
+          [
+            16.8612159321677,
+            -3.65192378864668,
+            1.0
+          ],
+          [
+            17.6112159321677,
+            -2.35288568297003,
+            0.0
+          ],
+          [
+            17.6112159321677,
+            -2.35288568297003,
+            2.0
+          ],
+          [
+            18.3612159321677,
+            -1.05384757729337,
+            1.0
+          ],
+          [
+            20.6423048454133,
+            -4.10288568297003,
+            1.0
+          ]
+        ]
+      },
+      "name": "independent",
+      "variable_values": {
+        "var_arm_angle_e1809e43ad5fe662": -30.0,
+        "var_travel_0209442e115ad7bc": 0.005
+      }
+    }
+  ],
+  "variables": {
+    "$angle_trim": {
+      "evaluated": 0.0,
+      "expression": "0deg",
+      "scope": "project",
+      "unit": "deg"
+    },
+    "arm_angle": {
+      "evaluated": 15.0,
+      "expression": "15deg",
+      "scope": "design",
+      "unit": "deg"
+    },
+    "arm_total": {
+      "evaluated": 15.0,
+      "expression": "arm_angle+$angle_trim",
+      "scope": "design",
+      "unit": "deg"
+    },
+    "travel": {
+      "evaluated": 2.0,
+      "expression": "2mm",
+      "scope": "design",
+      "unit": "mm"
+    }
+  },
+  "warnings": [
+    {
+      "code": "source_feature",
+      "message": "coordinate_systems: 1 source item(s) recorded.",
+      "severity": "warning"
+    },
+    {
+      "code": "thermal_surface_metadata",
+      "message": "Arm: steel-oxidised-surface recorded as thermal-only by the operator.",
+      "severity": "warning"
+    },
+    {
+      "code": "history_evaluated",
+      "message": "Arm: history references arm_total, travel. Review features outside the annotated rigid motion.",
+      "severity": "warning"
+    },
+    {
+      "code": "thermal_surface_metadata",
+      "message": "Conductor: steel-oxidised-surface recorded as thermal-only by the operator.",
+      "severity": "warning"
+    },
+    {
+      "code": "thermal_surface_metadata",
+      "message": "Dielectric: steel-oxidised-surface recorded as thermal-only by the operator.",
+      "severity": "warning"
+    }
+  ]
+}

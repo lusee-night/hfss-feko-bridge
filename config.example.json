@@ -1,0 +1,16 @@
+{
+  "project": null,
+  "design": null,
+  "aedt_version": "2023.2",
+  "format": "parasolid",
+  "allow_other_step_protocols": false,
+  "exclude_objects": {},
+  "reference_only_objects": {},
+  "reviewed_thermal_surfaces": {},
+  "surface_metal_materials": [],
+  "freeze_variables": [],
+  "reference_overrides": {},
+  "motions": {},
+  "validation_poses": [],
+  "simulation": null
+}

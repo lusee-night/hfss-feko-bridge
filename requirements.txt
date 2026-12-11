@@ -1,0 +1,3 @@
+# The bridge uses the 0.8.11 desktop and selected-object export signatures.
+pyaedt==0.8.11
+

@@ -1,0 +1,73 @@
+{
+  "project": "inputs/LuSEE_BGL_V16_terminal.aedt",
+  "design": "02_50-75MHz",
+  "aedt_version": "2023.2",
+  "exclude_objects": {
+    "SimVolume": "HFSS frequency-sized vacuum enclosure. The LunarSoil assignment on its bottom requires a separate FEKO surface representation.",
+    "PML_SimVolume_1": "HFSS absorbing boundary region surrounding SimVolume.",
+    "PML_SimVolume_2": "HFSS absorbing boundary region surrounding SimVolume.",
+    "PML_SimVolume_3": "HFSS absorbing boundary region surrounding SimVolume.",
+    "PML_SimVolume_4": "HFSS absorbing boundary region surrounding SimVolume.",
+    "PML_SimVolume_5": "HFSS absorbing boundary region surrounding SimVolume.",
+    "PML_SimVolume_6": "HFSS absorbing boundary region surrounding SimVolume.",
+    "PML_SimVolume_7": "HFSS absorbing boundary region surrounding SimVolume.",
+    "PML_SimVolume_8": "HFSS absorbing boundary region surrounding SimVolume.",
+    "PML_SimVolume_9": "HFSS absorbing boundary region surrounding SimVolume.",
+    "PML_SimVolume_10": "HFSS absorbing boundary region surrounding SimVolume.",
+    "PML_SimVolume_11": "HFSS absorbing boundary region surrounding SimVolume.",
+    "PML_SimVolume_12": "HFSS absorbing boundary region surrounding SimVolume.",
+    "PML_SimVolume_13": "HFSS absorbing boundary region surrounding SimVolume.",
+    "PML_SimVolume_14": "HFSS absorbing boundary region surrounding SimVolume.",
+    "PML_SimVolume_15": "HFSS absorbing boundary region surrounding SimVolume.",
+    "PML_SimVolume_16": "HFSS absorbing boundary region surrounding SimVolume.",
+    "PML_SimVolume_17": "HFSS absorbing boundary region surrounding SimVolume."
+  },
+  "reference_only_objects": {
+    "Port_0_North": "HFSS wave-port cross-section kept as an inactive feed reference. Its FEKO excitation needs to be recreated.",
+    "Port_1_East": "HFSS wave-port cross-section kept as an inactive feed reference. Its FEKO excitation needs to be recreated.",
+    "Port_2_South": "HFSS wave-port cross-section kept as an inactive feed reference. Its FEKO excitation needs to be recreated.",
+    "Port_3_West": "HFSS wave-port cross-section kept as an inactive feed reference. Its FEKO excitation needs to be recreated."
+  },
+  "simulation": {
+    "setup": "150MHz_Discrete",
+    "sweep": "Sweep_full",
+    "ground": {
+      "boundary": "LunarSoil",
+      "face_object": "SimVolume",
+      "nominal_clearance_m": 0.0005
+    },
+    "surface_coatings": {
+      "BGL_MLI": "BGL"
+    },
+    "ports": [
+      {
+        "boundary": "0_North",
+        "sheet": "Port_0_North",
+        "pin": "CoaxPin_0_North",
+        "shell": "CoaxShell_0_North",
+        "radial_axis": 2
+      },
+      {
+        "boundary": "1_East",
+        "sheet": "Port_1_East",
+        "pin": "CoaxPin_1_East",
+        "shell": "CoaxShell_1_East",
+        "radial_axis": 2
+      },
+      {
+        "boundary": "2_South",
+        "sheet": "Port_2_South",
+        "pin": "CoaxPin_2_South",
+        "shell": "CoaxShell_2_South",
+        "radial_axis": 2
+      },
+      {
+        "boundary": "3_West",
+        "sheet": "Port_3_West",
+        "pin": "CoaxPin_3_West",
+        "shell": "CoaxShell_3_West",
+        "radial_axis": 2
+      }
+    ]
+  }
+}
